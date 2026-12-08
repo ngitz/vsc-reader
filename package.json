@@ -1,0 +1,277 @@
+{
+  "name": "vsc-reader",
+  "displayName": "VSC Reader",
+  "description": "Read TruyenFull novels in a split VS Code editor.",
+  "version": "1.0.0",
+  "publisher": "vsc-reader-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "media/icons/reader.png",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "compile": "node scripts/build.mjs",
+    "build": "npm run typecheck && npm run compile",
+    "watch": "node scripts/build.mjs --watch",
+    "lint": "eslint .",
+    "test": "tsc -p tsconfig.validation.json && node --test .vscode-test/compiled/tests/*.test.js",
+    "smoke": "tsc -p tsconfig.validation.json && node .vscode-test/compiled/scripts/smoke.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.103.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.0.0",
+    "@eslint/js": "^9.0.0",
+    "globals": "^16.0.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "glob": "^15.0.2",
+      "minimatch": "^11.0.11"
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscReader.open",
+        "title": "Open Chapter",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.resume",
+        "title": "Resume Reading",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.previousChapter",
+        "title": "Previous Chapter",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.nextChapter",
+        "title": "Next Chapter",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.reload",
+        "title": "Reload Chapter",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.toggleAutoScroll",
+        "title": "Toggle Auto Scroll",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.increaseFontSize",
+        "title": "Increase Font Size",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.decreaseFontSize",
+        "title": "Decrease Font Size",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.openSettings",
+        "title": "Open Settings",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.openOriginal",
+        "title": "Open Original Chapter",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.toggleBookmark",
+        "title": "Toggle Bookmark",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.removeBookmark",
+        "title": "Remove Bookmark",
+        "category": "VSC Reader",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vscReader.removeHistory",
+        "title": "Remove History Item",
+        "category": "VSC Reader",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vscReader.clearHistory",
+        "title": "Clear History",
+        "category": "VSC Reader"
+      },
+      {
+        "command": "vscReader.refreshSidebar",
+        "title": "Refresh Sidebar",
+        "category": "VSC Reader",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vscReader",
+          "title": "VSC Reader",
+          "icon": "media/icons/book.svg"
+        }
+      ]
+    },
+    "views": {
+      "vscReader": [
+        {
+          "id": "vscReader.library",
+          "name": "Library"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "VSC Reader",
+      "properties": {
+        "vscReader.fontFamily": {
+          "type": "string",
+          "default": "",
+          "description": "Reading font family. Leave empty to use the editor font.",
+          "scope": "application"
+        },
+        "vscReader.fontSize": {
+          "type": "number",
+          "default": 0,
+          "description": "Reading font size in pixels. Use 0 to inherit the editor size.",
+          "minimum": 0,
+          "maximum": 72,
+          "scope": "application"
+        },
+        "vscReader.lineHeight": {
+          "type": "number",
+          "default": 1.8,
+          "description": "Line height multiplier.",
+          "minimum": 1,
+          "maximum": 3,
+          "scope": "application"
+        },
+        "vscReader.paragraphSpacing": {
+          "type": "number",
+          "default": 12,
+          "description": "Spacing between paragraphs in pixels.",
+          "minimum": 0,
+          "maximum": 60,
+          "scope": "application"
+        },
+        "vscReader.maxContentWidth": {
+          "type": "number",
+          "default": 800,
+          "description": "Maximum reading column width in pixels.",
+          "minimum": 260,
+          "maximum": 1600,
+          "scope": "application"
+        },
+        "vscReader.paragraphNumbers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show logical paragraph numbers.",
+          "scope": "application"
+        },
+        "vscReader.progressBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the reading progress bar.",
+          "scope": "application"
+        },
+        "vscReader.autoScrollSpeed": {
+          "type": "number",
+          "default": 36,
+          "description": "Auto scroll speed in pixels per second.",
+          "minimum": 5,
+          "maximum": 250,
+          "scope": "application"
+        },
+        "vscReader.restorePosition": {
+          "type": "boolean",
+          "default": true,
+          "description": "Restore saved reading position.",
+          "scope": "application"
+        },
+        "vscReader.autoAdvance": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the next chapter when auto scroll reaches the end.",
+          "scope": "application"
+        },
+        "vscReader.historyLimit": {
+          "type": "integer",
+          "default": 100,
+          "description": "Maximum number of saved history entries.",
+          "minimum": 1,
+          "maximum": 1000,
+          "scope": "application"
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "vscReader.refreshSidebar",
+          "when": "view == vscReader.library",
+          "group": "navigation"
+        },
+        {
+          "command": "vscReader.clearHistory",
+          "when": "view == vscReader.library"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "vscReader.removeHistory",
+          "when": "view == vscReader.library && viewItem == history"
+        },
+        {
+          "command": "vscReader.removeBookmark",
+          "when": "view == vscReader.library && viewItem == bookmark"
+        },
+        {
+          "command": "vscReader.clearHistory",
+          "when": "view == vscReader.library && viewItem == historyGroup"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "vscReader.resume",
+        "key": "ctrl+k ctrl+alt+r",
+        "mac": "cmd+k cmd+alt+r",
+        "when": "!terminalFocus"
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-editor-background);
+  font: 13px var(--vscode-font-family, sans-serif);
+}
+
+header, footer {
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+}
+
+header { border-bottom: 1px solid var(--vscode-panel-border); }
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 8px;
+}
+
+button, input {
+  min-height: 25px;
+  border: 1px solid var(--vscode-contrastBorder, transparent);
+  border-radius: 3px;
+  font: inherit;
+}
+
+button {
+  padding: 2px 6px;
+  color: var(--vscode-button-secondaryForeground, var(--vscode-button-foreground));
+  background: var(--vscode-button-secondaryBackground, var(--vscode-button-background));
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: var(--vscode-button-secondaryHoverBackground, var(--vscode-button-hoverBackground));
+}
+
+button:disabled { opacity: .55; cursor: default; }
+
+button[aria-pressed="true"] {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -2px;
+}
+
+:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+
+#viewport:focus-visible { outline-offset: -2px; }
+
+.speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+input {
+  width: 57px;
+  padding-inline: 4px;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border-color: var(--vscode-input-border, var(--vscode-panel-border));
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border: 0;
+  appearance: none;
+}
+
+progress::-webkit-progress-bar { background: var(--vscode-editor-background); }
+progress::-webkit-progress-value { background: var(--vscode-progressBar-background); }
+
+main { min-width: 0; overflow: auto; overflow-anchor: none; }
+
+#content {
+  width: 100%;
+  margin-inline: auto;
+  padding: 18px clamp(10px, 4vw, 34px) 12px;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: var(--vscode-editor-font-size, 14px);
+  overflow-wrap: anywhere;
+}
+
+#status:empty { display: none; }
+#status { padding: 4px 8px; }
+#novel { margin: 0 0 4px; color: var(--vscode-descriptionForeground); }
+h1 { margin: 0 0 20px; font-size: 1.42em; line-height: 1.35; }
+
+#paragraphs { counter-reset: paragraph; }
+#paragraphs p { margin: 0 0 var(--paragraph-spacing, 12px); white-space: pre-wrap; }
+
+.numbered p {
+  position: relative;
+  padding-inline-start: 3.2em;
+  counter-increment: paragraph;
+}
+
+.numbered p::before {
+  content: counter(paragraph);
+  position: absolute;
+  inset-inline-start: 0;
+  width: 2.4em;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--vscode-editorLineNumber-foreground, var(--vscode-descriptionForeground));
+  user-select: none;
+}
+
+.bottom { padding-inline: 0; font: 13px var(--vscode-font-family, sans-serif); }
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-top: 1px solid var(--vscode-panel-border);
+  color: var(--vscode-descriptionForeground);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 350px) {
+  .numbered p { padding-inline-start: 2.4em; }
+  .numbered p::before { width: 1.8em; }
+}
